@@ -3,8 +3,12 @@ import { useEffect, useState } from "react";
 
 export function VisitorCounter() {
   const [visitors, setVisitors] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Only run once after component mounts
+    setMounted(true);
+    
     // Get stored visitor count from localStorage and increment
     const getVisitors = () => {
       try {
@@ -19,15 +23,15 @@ export function VisitorCounter() {
     };
 
     getVisitors();
-  }, []);
+  }, [mounted]); // Only run once
 
-  if (visitors === null) {
+  if (!mounted || visitors === null) {
     return null;
   }
 
   return (
     <div className="text-xs text-slate-500">
-      {visitors.toLocaleString()} visitors
+      Total visitors: <span className="font-semibold text-slate-300">{visitors.toLocaleString()}</span>
     </div>
   );
 }
