@@ -4,6 +4,7 @@ import { files as offsetFiles } from "./kafka/offsets/code";
 import { labs } from "./kafka/labs";
 import { HeroDemo } from "./landing/hero-demo";
 import { ContinueCard, CountUp, Reveal } from "./landing/motion";
+import { VisitorCounter } from "./landing/visitor-counter";
 import { patterns } from "./patterns/data";
 
 const styles = `
@@ -262,6 +263,11 @@ export default function Landing() {
             <ContinueCard />
           </Reveal>
         </section>
+
+        {/* ---------------------------------------------------------------- visitor counter */}
+        <div className="border-t border-slate-800 mt-20 pt-6 pb-10">
+          <VisitorCounter />
+        </div>
       </div>
     </main>
   );
