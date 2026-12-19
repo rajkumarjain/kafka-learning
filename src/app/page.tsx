@@ -98,13 +98,15 @@ export default function Landing() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.15} className="mt-10">
+          <Reveal delay={0.15} className="mt-10 pb-4">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 shadow-2xl shadow-sky-950/40 backdrop-blur sm:p-6">
-              <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
+              <div className="mb-3 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-medium text-slate-300">Try it: a live Kafka topic with 3 partitions</span>
                 <span>one consumer per partition</span>
               </div>
-              <HeroDemo />
+              <div className="overflow-x-auto pb-2">
+                <HeroDemo />
+              </div>
             </div>
           </Reveal>
         </div>

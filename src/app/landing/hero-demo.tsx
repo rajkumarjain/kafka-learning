@@ -63,11 +63,11 @@ export function HeroDemo() {
 
   /* ---------------- geometry */
   const Ymax = LANES * PITCH;
-  const ox = Ymax * C + 120;
-  const oy = 84;
+  const ox = Ymax * C + 100;
+  const oy = 70;
   const p = makeProj(ox, oy);
-  const width = ox + (LANE_L + 80) * C + 90;
-  const height = oy + (LANE_L + 70 + Ymax) * 0.5 + 24;
+  const width = ox + (LANE_L + 60) * C + 60;
+  const height = oy + (LANE_L + 50 + Ymax) * 0.5 + 80;
   const midY = Ymax / 2 - 12;
   const halo = { stroke: "#080e19", strokeWidth: 4, paintOrder: "stroke" as const, strokeLinejoin: "round" as const };
 
@@ -77,7 +77,7 @@ export function HeroDemo() {
   const last = events[events.length - 1];
 
   return (
-    <div className="relative">
+    <div className="relative pb-4">
       <style>{isoStyles}</style>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
@@ -104,7 +104,7 @@ export function HeroDemo() {
         </button>
       </div>
 
-      <svg viewBox={`0 0 ${width.toFixed(0)} ${height.toFixed(0)}`} className="w-full" role="img" aria-label="Live Kafka demo: producer, three partitions, consumers">
+      <svg viewBox={`0 0 ${width.toFixed(0)} ${height.toFixed(0)}`} className="w-full h-auto" role="img" aria-label="Live Kafka demo: producer, three partitions, consumers">
         {/* producer */}
         <Box p={p} x={-96} y={midY} w={30} d={30} h={26} pal={PALETTE.violet} />
         <text x={p(-81, midY + 34, 0)[0]} y={p(-81, midY + 34, 0)[1] + 18} fontSize={12} fontWeight={600} textAnchor="middle" fill="#ddd6fe" {...halo}>
@@ -153,10 +153,10 @@ export function HeroDemo() {
               >
                 <Box p={p} x={LANE_L + 14} y={y + 1} w={22} d={LANE_W - 2} h={18} pal={PALETTE.green} />
               </motion.g>
-              <text x={lbl[0]} y={lbl[1] + 4} fontSize={11} fill="#cbd5e1" {...halo}>
+              <text x={lbl[0]} y={lbl[1] + 4} fontSize={9} fontWeight={400} fill="#94a3b8" {...halo}>
                 P{i} · consumer C{i + 1}
               </text>
-              <text x={lbl[0]} y={lbl[1] + 17} fontSize={10} fill="#64748b" {...halo}>
+              <text x={lbl[0]} y={lbl[1] + 15} fontSize={8} fontWeight={400} fill="#64748b" {...halo}>
                 read {readUpTo} / stored {done.length}
               </text>
             </g>
