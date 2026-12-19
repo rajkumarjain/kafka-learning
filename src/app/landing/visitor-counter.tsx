@@ -3,42 +3,31 @@ import { useEffect, useState } from "react";
 
 export function VisitorCounter() {
   const [visitors, setVisitors] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Increment visitor count
-    const incrementVisitor = async () => {
+    // Get stored visitor count from localStorage and increment
+    const getVisitors = () => {
       try {
-        const response = await fetch("/api/visitors", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-        });
-        const data = await response.json();
-        setVisitors(data.count);
+        const stored = localStorage.getItem("kafka_visitor_count");
+        const count = stored ? parseInt(stored) + 1 : 1;
+        localStorage.setItem("kafka_visitor_count", count.toString());
+        setVisitors(count);
       } catch (error) {
-        console.error("Failed to fetch visitor count:", error);
-        setVisitors(0);
-      } finally {
-        setLoading(false);
+        // Fallback if localStorage not available
+        setVisitors(1);
       }
     };
 
-    incrementVisitor();
+    getVisitors();
   }, []);
 
-  if (loading) {
-    return (
-      <div className="text-xs text-slate-500 flex items-center gap-2">
-        <span className="h-2 w-2 rounded-full bg-slate-600 animate-pulse" />
-        Loading visitors...
-      </div>
-    );
+  if (visitors === null) {
+    return null;
   }
 
   return (
-    <div className="text-xs text-slate-400 flex items-center gap-2">
-      <span className="h-2 w-2 rounded-full bg-sky-500/60 animate-pulse" />
-      {visitors?.toLocaleString() || "0"} visitors exploring Kafka
+    <div className="text-xs text-slate-500">
+      {visitors.toLocaleString()} visitors
     </div>
   );
 }
